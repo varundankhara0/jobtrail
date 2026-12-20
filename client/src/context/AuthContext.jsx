@@ -45,14 +45,18 @@ export function AuthProvider({ children }) {
     [startSession],
   );
 
-  const register = useCallback(
-    async (details) => startSession(await authApi.register(details)),
+  // Registering only creates the account; the user is logged in once they
+  // enter the emailed code (verifyEmail).
+  const register = useCallback((details) => authApi.register(details), []);
+
+  const verifyEmail = useCallback(
+    async (email, code) => startSession(await authApi.verifyEmail({ email, code })),
     [startSession],
   );
 
   const value = useMemo(
-    () => ({ user, checking, login, register, logout }),
-    [user, checking, login, register, logout],
+    () => ({ user, checking, login, register, verifyEmail, logout }),
+    [user, checking, login, register, verifyEmail, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

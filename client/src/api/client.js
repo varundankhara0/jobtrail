@@ -2,11 +2,13 @@ const BASE_URL = import.meta.env.VITE_API_URL || '/api';
 const TOKEN_KEY = 'jobtrail.token';
 
 export class ApiError extends Error {
-  constructor(message, status, details = []) {
+  constructor(message, status, details = [], code = undefined) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.details = details;
+    // Machine-readable reason from the API, e.g. 'EMAIL_NOT_VERIFIED'.
+    this.code = code;
   }
 }
 
@@ -57,7 +59,12 @@ export async function request(path, { method = 'GET', body, params, signal } = {
   if (!response.ok) {
     if (response.status === 401 && token) unauthorizedHandler?.();
     const error = payload?.error;
-    throw new ApiError(error?.message || `Request failed (${response.status})`, response.status, error?.details);
+    throw new ApiError(
+      error?.message || `Request failed (${response.status})`,
+      response.status,
+      error?.details,
+      error?.code,
+    );
   }
   return payload;
 }

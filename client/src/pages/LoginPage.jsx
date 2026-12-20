@@ -29,6 +29,11 @@ export default function LoginPage() {
       await login(values.email.trim(), values.password);
       navigate(redirectTargetFrom(location), { replace: true });
     } catch (err) {
+      if (err.code === 'EMAIL_NOT_VERIFIED') {
+        // The API has emailed a fresh code; keep where the user was heading.
+        navigate('/verify-email', { state: { email: values.email.trim(), from: location.state?.from } });
+        return;
+      }
       setError(err.message);
       setSubmitting(false);
     }

@@ -38,7 +38,8 @@ async function seed() {
     await existing.deleteOne();
   }
 
-  const user = await User.create(DEMO_USER);
+  // The demo account is created already verified so it can log in straight away.
+  const user = await User.create({ ...DEMO_USER, isVerified: true });
   for (const sample of samples) {
     const { appliedOn, followUpOn, ...fields } = sample;
     await Application.create({

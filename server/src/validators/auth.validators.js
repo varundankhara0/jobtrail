@@ -22,3 +22,13 @@ export const loginSchema = z.strictObject({
   email,
   password: z.string('Password is required').min(1, 'Password is required'),
 });
+
+export const verifyEmailSchema = z.strictObject({
+  email,
+  code: z
+    .string('Code is required')
+    .trim()
+    .regex(/^\d{6}$/, 'Enter the 6-digit code from the email'),
+});
+
+export const resendCodeSchema = z.strictObject({ email });

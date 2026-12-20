@@ -19,4 +19,15 @@ export const env = Object.freeze({
   jwtSecret,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  // Outgoing email (verification codes). Without SMTP_HOST, emails are printed
+  // to the server console instead, which is enough for local development.
+  smtp: {
+    host: process.env.SMTP_HOST || '',
+    port: Number(process.env.SMTP_PORT) || 587,
+    // true for port 465 (TLS from the start); false for 587 (STARTTLS).
+    secure: process.env.SMTP_SECURE === 'true',
+    user: process.env.SMTP_USER || '',
+    pass: process.env.SMTP_PASS || '',
+  },
+  mailFrom: process.env.MAIL_FROM || 'JobTrail <no-reply@jobtrail.local>',
 });

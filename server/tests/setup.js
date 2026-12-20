@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import mongoose from 'mongoose';
 import { afterAll, afterEach, beforeAll, inject } from 'vitest';
+import { testOutbox } from '../src/services/mailer.js';
 
 // Each test file gets its own throwaway database, so files can run in parallel
 // and tests never touch development data.
@@ -10,6 +11,7 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
+  testOutbox.length = 0;
   const { collections } = mongoose.connection;
   await Promise.all(Object.values(collections).map((c) => c.deleteMany({})));
 });

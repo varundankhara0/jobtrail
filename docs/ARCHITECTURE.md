@@ -99,9 +99,36 @@ so embedding avoids a second collection and a join.
   (`details`) are mapped onto the same fields with `toFieldErrors`. `FormField` wires up `aria-invalid`
   and `aria-describedby` for screen readers.
 
-## 5. Security checklist
+## 5. Email verification (OTP)
+
+```
+register ──▶ user saved (isVerified: false) ──▶ 6-digit code emailed ──▶ /verify-email page
+                                                                              │ POST /auth/verify-email
+login (unverified) ──▶ 403 EMAIL_NOT_VERIFIED + fresh code ──────────────────┤
+                                                                              ▼
+                                                    isVerified: true, code removed, JWT issued
+```
+
+- **Code generation:** `crypto.randomInt(0, 1_000_000)`, padded to 6 digits. It's cryptographically
+  random, unlike `Math.random()`.
+- **Storage:** only an HMAC-SHA256 of the code (keyed with the server secret) is saved, with `expiresAt`,
+  `sentAt` and `attempts`. The field is `select: false` and removed from JSON. It is compared with
+  `timingSafeEqual`.
+- **Limits:** codes expire after 10 minutes; after 5 wrong guesses the code is locked (a 6-digit code
+  can't be brute-forced in 5 tries); a new code can be requested once per minute; and the auth rate
+  limiter applies to all of these endpoints.
+- **No account discovery:** verifying an unknown or already-verified email gives the same "Invalid
+  verification code", and resend always gives the same reply.
+- **No token before verification:** `register` returns no JWT, and `requireAuth` also refuses tokens of
+  unverified users.
+- **Email delivery** (`services/mailer.js`): Nodemailer over SMTP. Without `SMTP_HOST` the email is
+  printed to the console (development), and in tests it is kept in an in-memory outbox that the tests
+  read the code from. If sending fails the account is kept, and the user can press *Resend code*.
+
+## 6. Security checklist
 
 - Passwords hashed with bcrypt (10 rounds); hash excluded from queries by `select: false` and from JSON
+- Email ownership proven with a one-time code before the account can be used
 - JWT signed with a secret from the environment; the server refuses to start in production without one
 - `helmet` headers; `x-powered-by` removed
 - CORS limited to `CLIENT_ORIGIN`

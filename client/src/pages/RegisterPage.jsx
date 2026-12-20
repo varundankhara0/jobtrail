@@ -26,8 +26,12 @@ export default function RegisterPage() {
 
     setSubmitting(true);
     try {
-      await register({ name: values.name.trim(), email: values.email.trim(), password: values.password });
-      navigate('/', { replace: true });
+      const { email } = await register({
+        name: values.name.trim(),
+        email: values.email.trim(),
+        password: values.password,
+      });
+      navigate('/verify-email', { state: { email } });
     } catch (err) {
       setErrors(toFieldErrors(err));
       setFormError(err.message);

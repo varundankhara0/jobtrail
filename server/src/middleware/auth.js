@@ -24,6 +24,10 @@ export async function requireAuth(req, _res, next) {
   if (!user) {
     throw ApiError.unauthorized('User no longer exists');
   }
+  // Tokens are only issued after verification; this guards against old tokens.
+  if (!user.isVerified) {
+    throw ApiError.forbidden('Please verify your email', 'EMAIL_NOT_VERIFIED');
+  }
 
   req.user = user;
   next();

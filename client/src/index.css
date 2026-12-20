@@ -414,6 +414,19 @@ textarea {
   color: #991b1b;
 }
 
+.alert-info {
+  background: var(--primary-soft);
+  border-color: #c7d2fe;
+  color: #3730a3;
+}
+
+.code-input {
+  font-size: 1.5rem;
+  letter-spacing: 0.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .alert-warning {
   background: var(--warning-soft);
   border-color: #fde68a;

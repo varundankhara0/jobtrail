@@ -14,6 +14,7 @@ export function notFound(req, _res, next) {
 export function errorHandler(err, _req, res, _next) {
   let status = err.statusCode || 500;
   let { message, details } = err;
+  const code = err instanceof ApiError ? err.code : undefined;
 
   if (err instanceof mongoose.Error.ValidationError) {
     status = 400;
@@ -41,5 +42,5 @@ export function errorHandler(err, _req, res, _next) {
     message = env.isProduction ? 'Internal server error' : message;
   }
 
-  res.status(status).json({ error: { message, ...(details && { details }) } });
+  res.status(status).json({ error: { message, ...(code && { code }), ...(details && { details }) } });
 }
