@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amazon Seller Intelligence</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"
+      integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <button type="button" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <span>Seller Intelligence</span>
+      </header>
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <img src="/favicon.svg" alt="" />
+          <span>Seller Intelligence <small>Cloud AI platform</small></span>
+        </div>
+        <nav class="nav" id="nav" aria-label="Main"></nav>
+        <div class="account">
+          <strong id="user-name"></strong>
+          <span id="user-email"></span>
+          <button type="button" id="logout">Log out</button>
+        </div>
+      </aside>
+      <div class="scrim" id="scrim"></div>
+      <main id="main" tabindex="-1">
+        <p class="notice" id="storage-notice" hidden>
+          Offline mode: MongoDB is off or not reachable, so data is saved in the local file data/mock-db.json. To switch back, start MongoDB and restart the server.
+        </p>
+        <div id="view"></div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "amazon-seller-intelligence",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Amazon Seller Intelligence – Cloud AI Platform (Node.js, Express, MongoDB, vanilla JS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch-path=./src --watch-path=./server.js server.js",
+    "seed": "node scripts/seed.js",
+    "clear": "node scripts/clear.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.20.0"
+  }
+}
