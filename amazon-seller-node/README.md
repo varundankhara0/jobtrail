@@ -8,6 +8,14 @@ Built with Node.js, Express, MongoDB (Mongoose) and plain HTML, CSS and JavaScri
 
 You need Node.js 20 or newer. MongoDB is optional.
 
+### One click (Windows)
+
+Double-click **`start-app.bat`** in this folder. The app opens in your browser. Keep the black window open while you use the app; close it to stop the app.
+
+The first time, it also creates `.env` with a random `JWT_SECRET`, installs the packages, and loads the demo data. After that it only starts the app, so your data is kept. If the app is already running, it opens the browser again instead of starting a second copy.
+
+### By hand
+
 ```bash
 cd amazon-seller-node
 npm install
@@ -84,6 +92,7 @@ The two stores are not synchronised afterwards. Orders entered in offline mode s
 
 ```
 server.js            Start: connect the store, prepare the login, listen
+start-app.bat        One-click start for Windows
 src/config           Settings from .env
 src/models           8 Mongoose schemas
 src/store            MongoDB and JSON versions of the same small data interface
